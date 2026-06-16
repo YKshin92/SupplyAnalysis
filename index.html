@@ -760,13 +760,41 @@ html, body {
     <div class="section">
       <div class="step-pill"><span class="step-num">4</span> 섹터 안에서의 위치</div>
       <div class="section-hd">
-        <span class="section-title">반도체 섹터 기관 매도 비중</span>
-        <span class="section-note">오늘</span>
+        <span class="section-title">섹터 안에서의 위치</span>
+        <span class="section-note" id="s4-note">반도체 · 기관</span>
       </div>
-      <div class="sector-item"><span class="sname hl">삼성전자</span><div class="strack"><div class="sfill" style="width:68%;background:var(--sell);"></div></div><span class="sval" style="color:var(--sell);">68%</span></div>
-      <div class="sector-item"><span class="sname">SK하이닉스</span><div class="strack"><div class="sfill" style="width:18%;background:var(--sell-light);"></div></div><span class="sval" style="color:var(--sell);">18%</span></div>
-      <div class="sector-item"><span class="sname">기타</span><div class="strack"><div class="sfill" style="width:14%;background:var(--sell-light);"></div></div><span class="sval" style="color:var(--text3);">14%</span></div>
-      <div class="callout">섹터 기관 매도의 <strong style="color:var(--sell-text);">68%가 삼성전자에 집중</strong> — 반도체 전반 이슈보다 <strong>종목 특이 수급</strong>에 가까운 흐름</div>
+
+      <!-- 보기 모드 탭 -->
+      <div style="display:flex;background:#E8EAE4;border-radius:8px;padding:3px;margin-bottom:10px;border:1px solid var(--border-mid);" id="s4-mode-tabs">
+        <div style="flex:1;text-align:center;font-size:11px;font-weight:600;padding:5px;border-radius:6px;cursor:pointer;background:#fff;color:var(--sell);" data-m="amt">순매수금액</div>
+        <div style="flex:1;text-align:center;font-size:11px;font-weight:500;padding:5px;border-radius:6px;cursor:pointer;color:var(--text2);" data-m="pct">시총 대비 %</div>
+      </div>
+
+      <!-- 주체 탭 -->
+      <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px;" id="s4-tabs">
+        <button class="ltab on" data-e="inst">기관</button>
+        <button class="ltab" data-e="fore">외국인</button>
+        <button class="ltab" data-e="ind">개인</button>
+        <button class="ltab" id="s4-detbtn">세부 ↓</button>
+      </div>
+
+      <!-- 세부 패널 -->
+      <div id="s4-subpanel" style="display:none;background:var(--surface2);border-radius:var(--radius-md);padding:9px;margin-bottom:10px;border:0.5px solid var(--border);">
+        <div style="font-size:10px;color:var(--text3);margin-bottom:7px;font-weight:500;">기관 세부 주체 선택</div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;" id="s4-subrow"></div>
+      </div>
+
+      <!-- 현재 종목 표시 -->
+      <div style="display:inline-flex;align-items:center;gap:4px;font-size:10px;padding:2px 8px;border-radius:20px;background:var(--sell-light);color:var(--sell);font-weight:500;margin-bottom:10px;">📍 현재 종목: 삼성전자</div>
+
+      <!-- 종목 리스트 -->
+      <div id="s4-list" style="display:flex;flex-direction:column;"></div>
+
+      <!-- 레전드 -->
+      <div style="display:flex;gap:12px;margin-top:8px;">
+        <div style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--text2);"><div style="width:8px;height:8px;border-radius:50%;background:var(--buy);"></div>순매수</div>
+        <div style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--text2);"><div style="width:8px;height:8px;border-radius:50%;background:var(--sell);"></div>순매도</div>
+      </div>
     </div>
 
     <div class="section">
@@ -775,9 +803,47 @@ html, body {
         <span class="section-title">수급 인사이트</span>
         <span class="section-note">AI 분석 · 참고용</span>
       </div>
-      <div class="ins-row"><div class="ins-dot" style="background:var(--buy);"></div><div class="ins-body"><div class="ins-main">기관 매도 강도 1년 중 11번째 <span class="badge badge-sell" style="margin-left:3px;">주목</span></div><div class="ins-sub">시총 대비로도 이례적 규모</div></div></div>
-      <div class="ins-row"><div class="ins-dot" style="background:var(--sell);"></div><div class="ins-body"><div class="ins-main">개인이 기관 매도 물량 대부분 흡수</div><div class="ins-sub">3개월째 지속 — 단기 수급 불균형</div></div></div>
-      <div class="ins-row"><div class="ins-dot" style="background:var(--amber);"></div><div class="ins-body"><div class="ins-main">섹터 전반 아닌 삼성전자 집중 매도 <span class="badge badge-green" style="margin-left:3px;">참고</span></div><div class="ins-sub">종목 고유 요인 점검 필요</div></div></div>
+
+      <!-- 부정 인사이트 -->
+      <div style="font-size:10px;font-weight:600;color:var(--sell-text);letter-spacing:.3px;margin-bottom:6px;padding:3px 8px;background:var(--sell-light);border-radius:4px;display:inline-block;">주의</div>
+      <div class="ins-row">
+        <div class="ins-dot" style="background:var(--sell);"></div>
+        <div class="ins-body">
+          <div class="ins-main">기관 매도 강도 1년 중 11번째 — <span style="color:var(--sell-text);font-weight:600;">이례적 수준</span></div>
+          <div class="ins-sub">절대·상대·시간 강도 모두 상위 5% 이내. 단순 차익실현 이상의 신호일 수 있음</div>
+        </div>
+      </div>
+      <div class="ins-row">
+        <div class="ins-dot" style="background:var(--sell);"></div>
+        <div class="ins-body">
+          <div class="ins-main">외국인도 3개월 누적 순매도 지속 <span class="badge badge-sell" style="margin-left:3px;">주목</span></div>
+          <div class="ins-sub">기관과 외국인 동반 매도 — 수급 주체 이탈 가능성 점검 필요</div>
+        </div>
+      </div>
+      <div class="ins-row">
+        <div class="ins-dot" style="background:var(--amber);"></div>
+        <div class="ins-body">
+          <div class="ins-main">개인이 기관·외국인 물량 대부분 흡수 중</div>
+          <div class="ins-sub">3개월째 지속 — 단기 수급 불균형 심화 우려</div>
+        </div>
+      </div>
+
+      <!-- 긍정 인사이트 -->
+      <div style="font-size:10px;font-weight:600;color:var(--green-text);letter-spacing:.3px;margin-bottom:6px;margin-top:12px;padding:3px 8px;background:var(--green-light);border-radius:4px;display:inline-block;">긍정</div>
+      <div class="ins-row">
+        <div class="ins-dot" style="background:var(--green);"></div>
+        <div class="ins-body">
+          <div class="ins-main">반도체 섹터 내 삼성전자에 집중된 매도 <span class="badge badge-green" style="margin-left:3px;">참고</span></div>
+          <div class="ins-sub">SK하이닉스 등 동종 기업 미동 — 섹터 전반 이슈 아닌 종목 특이 수급</div>
+        </div>
+      </div>
+      <div class="ins-row">
+        <div class="ins-dot" style="background:var(--green);"></div>
+        <div class="ins-body">
+          <div class="ins-main">연기금은 오늘도 소폭 순매수 유지</div>
+          <div class="ins-sub">기관 내 역방향 매수 — 장기 투자 관점에서의 저가 매수 신호로 해석 가능</div>
+        </div>
+      </div>
     </div>
 
     <div class="entry-bridge">
@@ -1578,6 +1644,141 @@ if(s3db) s3db.onclick=function(){
 };
 
 setTimeout(s3Render, 120);
+})();
+
+/* ── STEP 4 섹터 안에서의 위치 ── */
+(function(){
+var S4STOCKS=[
+  {n:'삼성전자',  mc:188},
+  {n:'SK하이닉스',mc:55},
+  {n:'한미반도체', mc:8.2},
+  {n:'리노공업',   mc:2.8},
+  {n:'HPSP',      mc:3.1},
+  {n:'솔브레인',   mc:1.4},
+  {n:'이오테크닉스',mc:1.8},
+  {n:'원익IPS',    mc:0.9},
+  {n:'동진쎄미컴', mc:0.7},
+];
+var S4DATA={
+  inst:[-1655,120,-88,-42,35,-28,18,-15,8],
+  fore:[-444,-210,55,22,-18,12,-9,6,-4],
+  ind: [1966,310,-44,-18,88,-22,44,-12,28],
+};
+var S4DETS=[
+  {k:'금융투자',c:'#1A5FD4',v:[-408,55,-22,-18,12,-8,6,-4,3]},
+  {k:'투신',    c:'#D97706',v:[-91,22,-14,8,-6,4,-3,2,-1]},
+  {k:'보험',    c:'#E83030',v:[-58,18,-8,-4,6,-2,3,-1,2]},
+  {k:'연기금',  c:'#1D9E6B',v:[12,8,4,2,3,1,2,1,1]},
+  {k:'사모펀드',c:'#6B46C8',v:[-31,9,-6,-3,4,-2,2,-1,1]},
+];
+var S4HL='삼성전자';
+var s4st={ent:'inst',detOpen:false,sub:'금융투자',mode:'amt'};
+
+var S4MODE_ON ='flex:1;text-align:center;font-size:11px;font-weight:600;padding:5px;border-radius:6px;cursor:pointer;background:#fff;color:#1A5FD4;';
+var S4MODE_OFF='flex:1;text-align:center;font-size:11px;font-weight:500;padding:5px;border-radius:6px;cursor:pointer;color:#484D42;';
+
+function s4GetRaw(){
+  if(s4st.detOpen) return (S4DETS.filter(function(x){return x.k===s4st.sub;})[0]||S4DETS[0]).v;
+  return S4DATA[s4st.ent];
+}
+function s4EntName(){
+  return s4st.detOpen?s4st.sub:{inst:'기관',fore:'외국인',ind:'개인'}[s4st.ent];
+}
+
+function s4Render(){
+  var raw=s4GetRaw();
+  var items=S4STOCKS.map(function(s,i){
+    return{n:s.n, amt:raw[i], pct:Math.round(raw[i]/s.mc*100)/100};
+  });
+  var sk=s4st.mode==='amt'?'amt':'pct';
+  items.sort(function(a,b){return b[sk]-a[sk];});
+  var maxAbs=Math.max.apply(null,items.map(function(x){return Math.abs(x[sk]);}));
+
+  var noteEl=document.getElementById('s4-note');
+  if(noteEl) noteEl.textContent='반도체 · '+s4EntName();
+
+  var html='';
+  items.forEach(function(s,i){
+    var val=s[sk];
+    var pw=maxAbs>0?Math.round(Math.abs(val)/maxAbs*100):2;
+    var isBuy=val>=0;
+    var col=isBuy?'var(--buy)':'var(--sell)';
+    var lbl=s4st.mode==='amt'?((isBuy?'+':'')+val+'억'):((isBuy?'+':'')+val+'%');
+    var isHL=s.n===S4HL;
+    html+=
+      '<div style="display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:6px;margin-bottom:2px;'+(isHL?'background:#F0FAC8;border:1.5px solid #8DB800;':'background:transparent;border:1.5px solid transparent;')+'">' +
+        '<span style="font-size:10px;color:var(--text3);width:14px;text-align:center;flex-shrink:0;">'+(i+1)+'</span>'+
+        '<span style="font-size:12px;width:72px;flex-shrink:0;'+(isHL?'font-weight:600;color:#4A6800;':'color:var(--text1);')+'">'+s.n+'</span>'+
+        '<div style="flex:1;height:8px;background:#EAECEC;border-radius:4px;overflow:hidden;">'+
+          '<div style="height:8px;border-radius:4px;background:'+col+';width:'+Math.max(2,pw)+'%;"></div>'+
+        '</div>'+
+        '<span style="font-size:11px;font-weight:500;min-width:58px;text-align:right;flex-shrink:0;color:'+col+';">'+lbl+'</span>'+
+      '</div>';
+  });
+  var el=document.getElementById('s4-list');
+  if(el) el.innerHTML=html;
+}
+
+function s4BuildSubs(){
+  var wrap=document.getElementById('s4-subrow');if(!wrap)return;
+  wrap.innerHTML='';
+  S4DETS.forEach(function(d){
+    var btn=document.createElement('button');
+    btn.style.cssText='font-size:11px;padding:4px 10px;border-radius:6px;border:1.5px solid rgba(0,0,0,0.12);background:#F0F1EC;color:#484D42;cursor:pointer;';
+    btn.textContent=d.k;
+    if(d.k===s4st.sub){btn.style.background=d.c;btn.style.color='#fff';btn.style.borderColor=d.c;}
+    btn.onclick=function(){
+      s4st.sub=d.k;
+      wrap.querySelectorAll('button').forEach(function(b){b.style.cssText='font-size:11px;padding:4px 10px;border-radius:6px;border:1.5px solid rgba(0,0,0,0.12);background:#F0F1EC;color:#484D42;cursor:pointer;';});
+      btn.style.background=d.c;btn.style.color='#fff';btn.style.borderColor=d.c;
+      s4Render();
+    };
+    wrap.appendChild(btn);
+  });
+}
+
+var s4mt=document.getElementById('s4-mode-tabs');
+if(s4mt) s4mt.onclick=function(e){
+  var b=e.target.closest('[data-m]');if(!b)return;
+  s4st.mode=b.dataset.m;
+  document.querySelectorAll('#s4-mode-tabs [data-m]').forEach(function(x){
+    x.style.cssText=x.dataset.m===s4st.mode?S4MODE_ON:S4MODE_OFF;
+  });
+  s4Render();
+};
+
+var s4et=document.getElementById('s4-tabs');
+if(s4et) s4et.onclick=function(e){
+  var b=e.target.closest('[data-e]');if(!b)return;
+  s4st.ent=b.dataset.e;s4st.detOpen=false;
+  document.querySelectorAll('#s4-tabs [data-e]').forEach(function(x){x.classList.remove('on');});
+  b.classList.add('on');
+  var db=document.getElementById('s4-detbtn');
+  if(db){db.className='ltab';db.style.borderStyle='dashed';db.textContent='세부 ↓';}
+  var sp=document.getElementById('s4-subpanel');if(sp)sp.style.display='none';
+  s4Render();
+};
+
+var s4db=document.getElementById('s4-detbtn');
+if(s4db) s4db.onclick=function(){
+  s4st.detOpen=!s4st.detOpen;
+  var sp=document.getElementById('s4-subpanel');
+  if(s4st.detOpen){
+    document.querySelectorAll('#s4-tabs [data-e]').forEach(function(x){x.classList.remove('on');});
+    s4db.style.cssText='font-size:11px;padding:5px 12px;border-radius:6px;border:1.5px solid #8DB800;background:#F0FAC8;color:#4A6800;cursor:pointer;font-weight:600;';
+    s4db.textContent='세부 ↑';
+    if(sp)sp.style.display='block';
+    s4BuildSubs();
+  } else {
+    s4db.className='ltab';s4db.textContent='세부 ↓';
+    if(sp)sp.style.display='none';
+    s4st.ent='inst';
+    var inst=document.querySelector('#s4-tabs [data-e="inst"]');if(inst)inst.classList.add('on');
+  }
+  s4Render();
+};
+
+setTimeout(s4Render,140);
 })();
 </script>
 </body>
